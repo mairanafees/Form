@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style.css" >
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <title>REGISTER FORM</title>
+</head>
+<body>
+    <form id="form">
+        <h1>REGISTERATION FORM</h1>
+        <label for="username"> USERNAME: </label>
+        <input type="text" id="username" placeholder="Enter your username"> <br><br>
+        <label for="email"> USEREMAIL: </label>
+        <input type="email" id="email" placeholder="Enter your email"> <br><br> 
+        <label for="password"> PASSWORD: </label>
+        <input type="password" id="password" placeholder="Enter your password"> <br><br>
+        <div id="message"></div>
+        <button>SUBMIT</button>
+    </form>
+    <script>
+        $(document).ready(function(){
+        $('button').click(function(event){
+            event.preventDefault();
+            const email = document.getElementById("email").value ;
+            const message = document.getElementById("message");
+            if (!email.includes("@")) {
+                message.textContent = "INVALID EMAIL";
+                message.style.color = "red";
+            }
+            else {
+                message.textContent = "FORM SUBMITTED";
+                message.style.color = "green";
+            }
+        })
+        });
+    </script>
+</body>
+</html>
